@@ -14,10 +14,13 @@ vim.pack.add({
     { src = "https://github.com/linrongbin16/gitlinker.nvim" },
     { src = "https://github.com/hat0uma/csvview.nvim" },
     { src = "https://github.com/akinsho/bufferline.nvim" },
-    { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
     { src = "https://github.com/nvim-lualine/lualine.nvim" },
     { src = "https://github.com/projekt0n/github-nvim-theme" }
 })
+
+
+-- { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
+-- require('render-markdown').setup({})
 
 require('gitsigns').setup({ signcolumn = true })
 require("mason").setup({})
@@ -27,7 +30,6 @@ require('github-theme').setup({}) vim.cmd('colorscheme github_dark_default')
 require('trouble').setup({})
 require('neogit').setup({ integrations = { diffview = true, telescope = true } })
 require('diffview').setup({})
-require('render-markdown').setup({})
 require('octo').setup({ picker = "telescope", enable_builtin = true })
 require('gitlinker').setup()
 require('csvview').setup({
