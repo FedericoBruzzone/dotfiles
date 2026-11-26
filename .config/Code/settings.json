@@ -63,6 +63,11 @@
     },
     // "rust-analyzer.checkOnSave": false,
 
+    // ============== Remote SSH ===============
+    "remote.SSH.connectTimeout": 60,
+    "remote.SSH.useLocalServer": false,
+    "remote.SSH.showLoginTerminal": true,
+
     // =============== Vim ===============
     // Set leader key to space
     "vim.leader": "<space>",
@@ -177,4 +182,8 @@
     "diffEditor.renderSideBySide": true,
     "diffEditor.useInlineViewWhenSpaceIsLimited": true,
     "workbench.colorTheme": "GitHub Dark Default",
+    "remote.SSH.remotePlatform": {
+        "dgx-spark.bisp.di.unimi.it": "linux",
+        "radxa.adapt.di.unimi.it": "linux"
+    },
 }
