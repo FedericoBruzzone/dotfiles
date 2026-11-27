@@ -15,6 +15,28 @@ The flags can be combined freely.
 
 The script backs up pre-existing files into `.backup/<timestamp>` before replacing them with symlinks. Managed items are listed inside `setup.sh` in the `ITEMS` array.
 
+## Submodules
+
+Some items live in their own repositories and are tracked as git submodules (see `.gitmodules`):
+
+| Path                       | Repository                                                                          |
+|----------------------------|-------------------------------------------------------------------------------------|
+| `.ai/skills/llvm-project`  | [llvm-project-skill](https://github.com/FedericoBruzzone/llvm-project-skill)        |
+
+`setup.sh` runs `git submodule update --init` before linking, so a plain `git clone` followed by `./setup.sh` is enough. Alternatively, clone with `git clone --recurse-submodules`.
+
+The submodule URLs use SSH, so cloning them requires a GitHub SSH key.
+
+To change a submodule, commit and push inside its directory, then commit the updated pointer here. After `git submodule update` the submodule is on a detached HEAD, so switch to `main` first:
+
+```
+git -C .ai/skills/llvm-project switch main
+git -C .ai/skills/llvm-project commit -am "..." && git -C .ai/skills/llvm-project push
+git add .ai/skills/llvm-project && git commit -m "Bump llvm-project skill"
+```
+
+To pull upstream changes of all submodules: `git submodule update --remote`.
+
 ## VS Code
 
 VS Code settings and keybindings are handled separately from the main `ITEMS` array because the target path differs by OS:
