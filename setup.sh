@@ -119,6 +119,12 @@ main() {
     log "Running in RELINK mode; existing symlinks will be re-created."
   fi
 
+  if [[ "$DRY_RUN" == "1" ]]; then
+    log "DRY RUN: git submodule update --init"
+  else
+    git -C "$DOTFILES_DIR" submodule update --init
+  fi
+
   for item in "${ITEMS[@]}"; do
     link_item "$item"
   done
