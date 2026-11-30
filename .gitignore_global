@@ -4,3 +4,5 @@
 /mlir-build*
 /fcb*
 generated_parser
+
+**/.claude/settings.local.json

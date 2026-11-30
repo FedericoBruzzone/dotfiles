@@ -153,6 +153,8 @@ Environment:
                           Set to 'env' only for emulator-only tests (e.g. SVE, VL-forcing SME).
   ASAN                    Enable AddressSanitizer (default: unset, builds in Release).
                           For readable stack traces: ASAN=ON ${me} build config --type {Debug|RelWithDebInfo}
+  PATTERN_CHECKS          MLIR_ENABLE_EXPENSIVE_PATTERN_API_CHECKS (default: ON). Catches misused
+                          rewriter APIs in patterns. PATTERN_CHECKS=OFF for faster pattern runs.
 EOF
 }
 
@@ -235,7 +237,7 @@ build_config() {
     parse_args "type" "$@"
     need 0 0 "build config [--type T]"
     local type=${F_type:-Release}
-    log "Configuring project (mlir+clang, BUILD_TYPE=${type}${ASAN:+, ASAN=ON})"
+    log "Configuring project (mlir+clang, BUILD_TYPE=${type}, PATTERN_CHECKS=${PATTERN_CHECKS:-ON}${ASAN:+, ASAN=ON})"
     cmake -G Ninja \
         -S "${REPO_ROOT}/llvm" \
         -B "${BUILD_DIR}" \
@@ -250,6 +252,7 @@ build_config() {
         -DLLVM_ENABLE_EH=ON \
         -DLLVM_ENABLE_RTTI=ON \
         -DLLVM_ENABLE_ASSERTIONS=ON \
+        -DMLIR_ENABLE_EXPENSIVE_PATTERN_API_CHECKS="${PATTERN_CHECKS:-ON}" \
         -DCMAKE_C_COMPILER=/usr/bin/clang \
         -DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
         -DCMAKE_OSX_SYSROOT="$(xcrun --show-sdk-path)" \
