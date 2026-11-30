@@ -76,3 +76,7 @@ tags
 
 # vim
 .vim/pack/
+
+# SSH: only the config is versioned, never keys or known_hosts
+.ssh/*
+!.ssh/config

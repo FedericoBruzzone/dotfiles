@@ -32,6 +32,7 @@ ITEMS=(
   ".config/opencode"
   ".llms"
   "unimi.ovpn"
+  ".ssh/config"
 )
 
 log() {
