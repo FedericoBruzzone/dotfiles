@@ -1,5 +1,6 @@
 # font-family = "Inconsolata Nerd Font"
 # font-family = "Monaco"
+# font-family = "Iosevka"
 # adjust-cell-height = 35%
 # background-blur = true
 # background-opacity = 0.90
@@ -8,6 +9,5 @@ macos-option-as-alt = left
 keybind = ctrl++=increase_font_size:1
 keybind = ctrl+-=decrease_font_size:1
 background = #000000
-font-family = "Iosevka"
 font-size = "17"
 

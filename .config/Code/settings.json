@@ -9,7 +9,7 @@
     // Inline suggest is used to show code completion suggestions in the editor
     "editor.inlineSuggest.enabled": true,
     // Set font size
-    "editor.fontFamily": "Iosevka", // DEFAULT: Menlo, ALTERNATIVE: Monaco, Iosevka
+    "editor.fontFamily": "JetBrains Mono", // DEFAULT: Menlo, ALTERNATIVE: Monaco, Iosevka
     // Relative line numbers
     "editor.lineNumbers": "relative",
     // Set the line height 
@@ -186,4 +186,5 @@
         "dgx-spark.bisp.di.unimi.it": "linux",
         "radxa.adapt.di.unimi.it": "linux"
     },
+    "terminal.integrated.fontFamily": "monospace",
 }

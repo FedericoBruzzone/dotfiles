@@ -7,7 +7,21 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "icon_theme": {
+    "mode": "system",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)"
+  },
   "agent_servers": {
+    "cursor": {
+      "type": "registry"
+    },
+    "codex-acp": {
+      "type": "registry"
+    },
+    "github-copilot-cli": {
+      "type": "registry"
+    },
     "claude-acp": {
       "default_config_options": {
         "model": "haiku"
@@ -16,7 +30,7 @@
     }
   },
   "theme": {
-    "mode": "light",
+    "mode": "system",
     "light": "One Light",
     "dark": "Kanagawa Dragon",
   },
