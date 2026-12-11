@@ -2,6 +2,7 @@
   "permissions": {
     "defaultMode": "bypassPermissions"
   },
+  "model": "opus",
   "enabledPlugins": {
     "academic-research-skills@academic-research-skills": true,
     "humanizer-blader@anthropic-plugin-directory": true,
@@ -29,7 +30,7 @@
   },
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "medium"
     },
     "claude-sonnet-5-5": {
       "effortLevel": "high"

@@ -1,33 +1,32 @@
 local keymap = vim.keymap.set
-local s = { silent = true }
 
 
 vim.g.mapleader = " "
 keymap("n", "<space>", "<Nop>")
 
 
-keymap("t", "<Esc>", "<C-\\><C-N>")                                              -- Exit terminal mode
-keymap("n", "<leader>cd", '<cmd>lua vim.fn.chdir(vim.fn.expand("%:p:h"))<CR>')   -- Change directory to the current file's directory
-keymap({ "n", "v" }, "<M-Down>", ":m '>+1<CR>gv=gv", s)                          -- Move line down
-keymap({ "n", "v" }, "<M-Up>", ":m '<-2<CR>gv=gv", s)                            -- Move line up
-keymap("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]]) -- Search and replace
-keymap("n", "<ESC>u", ":nohlsearch<CR>", s)                                      -- Remove highlighting
+keymap("t", "<Esc>", "<C-\\><C-N>", { desc = "Exit terminal mode" })
+keymap("n", "<leader>cd", '<cmd>lua vim.fn.chdir(vim.fn.expand("%:p:h"))<CR>', { desc = "Cd to current file's dir" })
+keymap({ "n", "v" }, "<M-Down>", ":m '>+1<CR>gv=gv", { silent = true, desc = "Move line down" })
+keymap({ "n", "v" }, "<M-Up>", ":m '<-2<CR>gv=gv", { silent = true, desc = "Move line up" })
+keymap("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = "Replace word under cursor" })
+keymap("n", "<ESC>u", ":nohlsearch<CR>", { silent = true, desc = "Clear search highlight" })
 
 -- Resize with arrows
-keymap("n", "<S-Up>", ":resize +2<CR>", s)
-keymap("n", "<S-Down>", ":resize -2<CR>", s)
-keymap("n", "<S-Left>", ":vertical resize -2<CR>", s)
-keymap("n", "<S-Right>", ":vertical resize +2<CR>", s)
+keymap("n", "<S-Up>", ":resize +2<CR>", { silent = true, desc = "Increase window height" })
+keymap("n", "<S-Down>", ":resize -2<CR>", { silent = true, desc = "Decrease window height" })
+keymap("n", "<S-Left>", ":vertical resize -2<CR>", { silent = true, desc = "Decrease window width" })
+keymap("n", "<S-Right>", ":vertical resize +2<CR>", { silent = true, desc = "Increase window width" })
 
 -- Clipboard
-keymap("x", "<leader>p", [["_dP]])
-keymap("v", "p", [["_dP]], s)
-keymap({ "n", "v" }, "<leader>d", [["_d]])
-keymap({ "n", "v" }, "<leader>y", [["+y]])
+keymap("x", "<leader>p", [["_dP]], { desc = "Paste without yanking" })
+keymap("v", "p", [["_dP]], { silent = true, desc = "Paste without yanking" })
+keymap({ "n", "v" }, "<leader>d", [["_d]], { desc = "Delete to black hole" })
+keymap({ "n", "v" }, "<leader>y", [["+y]], { desc = "Yank to clipboard" })
 
 
 
-keymap("n", "<Leader>ex", "<cmd>Ex %:p:h<CR>") -- Open Netrw in the current file's directory
+keymap("n", "<Leader>ex", "<cmd>Ex %:p:h<CR>", { desc = "Netrw in current file's dir" })
 -- Keybind to switch between background dark and light
 local function toggle_background()
     if vim.o.background == "dark" then
@@ -36,13 +35,13 @@ local function toggle_background()
         vim.o.background = "dark"
     end
 end
-keymap("n", "<leader>cb", toggle_background)
+keymap("n", "<leader>cb", toggle_background, { desc = "Toggle dark/light background" })
 
 function insertFullPath()
   local filepath = vim.fn.expand('%')
   vim.fn.setreg('+', filepath) -- write to clippoard
 end
-vim.keymap.set('n', '<leader>pc', insertFullPath, { noremap = true, silent = true })
+vim.keymap.set('n', '<leader>pc', insertFullPath, { noremap = true, silent = true, desc = "Copy file path to clipboard" })
 
 -- keymap("n", "j", function()
 --     return tonumber(vim.api.nvim_get_vvar("count")) > 0 and "j" or "gj"

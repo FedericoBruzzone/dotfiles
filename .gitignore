@@ -67,12 +67,14 @@ tags
 .claude/daemon.status.json
 .claude/daemon-auth-cooldown
 .claude/daemon-auth-status.json
+.claude/uploads/
 
 # OpenCode metadata (.config/opencode)
 .config/opencode/node_modules/
 .config/opencode/install-counts-cache.json
 .llms/openrouter.txt
 .ai/skills/synced/
+.ai/skills/.trash/
 
 # vim
 .vim/pack/

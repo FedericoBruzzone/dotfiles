@@ -15,13 +15,25 @@ vim.pack.add({
     { src = "https://github.com/hat0uma/csvview.nvim" },
     { src = "https://github.com/akinsho/bufferline.nvim" },
     { src = "https://github.com/nvim-lualine/lualine.nvim" },
-    { src = "https://github.com/projekt0n/github-nvim-theme" }
+    { src = "https://github.com/projekt0n/github-nvim-theme" },
+    { src = "https://github.com/folke/which-key.nvim" },
 })
 
 
 -- { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
 -- require('render-markdown').setup({})
 
+require('which-key').setup({})
+require('which-key').add({
+    { "<leader>c", group = "Code / Copilot" },
+    { "<leader>e", group = "Explorer / Diagnostics" },
+    { "<leader>f", group = "Find (Telescope)" },
+    { "<leader>g", group = "Git" },
+    { "<leader>l", group = "Live grep" },
+    { "<leader>o", group = "Octo (GitHub)" },
+    { "<leader>p", group = "Path" },
+    { "<leader>x", group = "Trouble" },
+})
 require('gitsigns').setup({ signcolumn = true })
 require("mason").setup({})
 require("nvim-autopairs").setup({})
@@ -69,9 +81,9 @@ k("n", "<leader>cl", "<cmd>Trouble lsp toggle focus=false win.position=left<cr>"
     { desc = "LSP Definitions / references / ... (Trouble)" })
 
 vim.g.copilot_enabled = 0
-vim.api.nvim_set_keymap('n', '<leader>ce', ':Copilot enable<CR>', { noremap = true })
-vim.api.nvim_set_keymap('n', '<leader>cd', ':Copilot disable<CR>', { noremap = true })
-vim.api.nvim_set_keymap('i', '<C-l>', '<Plug>(copilot-accept-word)', { noremap = true, silent = true })
+vim.api.nvim_set_keymap('n', '<leader>ce', ':Copilot enable<CR>', { noremap = true, desc = "Copilot enable" })
+vim.api.nvim_set_keymap('n', '<leader>cd', ':Copilot disable<CR>', { noremap = true, desc = "Copilot disable" })
+vim.api.nvim_set_keymap('i', '<C-l>', '<Plug>(copilot-accept-word)', { noremap = true, silent = true, desc = "Copilot accept word" })
 
 require('blink.cmp').setup({
     enabled = function()
@@ -149,13 +161,13 @@ vim.keymap.set("n", "<leader>ec", api.tree.collapse_all,
 
 -- <C-q> quickfix list
 local builtin = require('telescope.builtin')
-vim.keymap.set('n', '<D-p>', builtin.find_files, {})
-vim.keymap.set('n', '<leader>ff', builtin.find_files, {})
-vim.keymap.set('n', '<leader>fl', builtin.live_grep, {})
-vim.keymap.set('n', '<leader>fg', builtin.git_files, {})
+vim.keymap.set('n', '<D-p>', builtin.find_files, { desc = "Find files" })
+vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = "Find files" })
+vim.keymap.set('n', '<leader>fl', builtin.live_grep, { desc = "Live grep" })
+vim.keymap.set('n', '<leader>fg', builtin.git_files, { desc = "Git files" })
 vim.keymap.set('n', '<leader>gb', builtin.git_branches, { desc = "Git branches" })
-vim.keymap.set('n', '<leader>fb', builtin.buffers, {})
-vim.keymap.set('n', '<leader>fh', builtin.help_tags, {})
+vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = "Buffers" })
+vim.keymap.set('n', '<leader>fh', builtin.help_tags, { desc = "Help tags" })
 vim.keymap.set('n', '<leader>fd',
     function() builtin.find_files({ cwd = vim.fn.input("Dir: ", vim.fn.getcwd(), "dir") }) end,
     { desc = "Find files in prompted dir" })

@@ -2,6 +2,8 @@
 set -euo pipefail
 
 SCRIPT="$(basename "$0")"
+SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/${SCRIPT}"
+ARGS=("$@")
 DEFAULT_FIGS_DIR="figs"
 PYGMENTS_VENV="${HOME}/texmf/tex/latex/adapt-lab/trunk/showcode/pygmentize/venv"
 
@@ -29,12 +31,22 @@ Commands:
 Options:
   --bbl <file>      copy <file> as <name>.bbl instead of running bibtex
   --figs-dir <dir>  directory containing figure .tex files (default: ${DEFAULT_FIGS_DIR})
+  --pristine        clean, then build here with an empty environment and a fake
+                    HOME (no ~/texmf, BIBINPUTS or pygments venv in texmf), then
+                    list any file read from HOME outside this folder
   -h, --help        show this help and exit
+
+Python:
+  If ./requirements.txt exists (e.g., custom Pygments lexers), the build commands
+  create ./.venv from it on first use and put it first in PATH, so minted runs
+  with it. Delete ./.venv to recreate it. PYTHON selects the interpreter
+  (default: python3); latexminted 0.6.0 does not run on Python 3.14+.
 
 Examples:
   ${SCRIPT} build-and-clean mypaper
   ${SCRIPT} build mypaper
   ${SCRIPT} build --bbl mypaper.short.bbl mypaper
+  ${SCRIPT} build --pristine mypaper
   ${SCRIPT} diff mypaper ../v1 mypaper-v1
   ${SCRIPT} diff --bbl diff.short.bbl mypaper ../v1 mypaper-v1
 EOF
@@ -46,6 +58,7 @@ EOF
 # ── arg parsing ───────────────────────────────────────────────────────────────
 BBL=""
 FIGS_DIR="${DEFAULT_FIGS_DIR}"
+PRISTINE=false
 POSITIONAL=()
 
 while [[ $# -gt 0 ]]; do
@@ -53,6 +66,7 @@ while [[ $# -gt 0 ]]; do
         -h|--help)  usage; exit 0 ;;
         --bbl)      [[ $# -gt 1 ]] || die "--bbl requires an argument"; BBL="$2"; shift 2 ;;
         --figs-dir) [[ $# -gt 1 ]] || die "--figs-dir requires an argument"; FIGS_DIR="$2"; shift 2 ;;
+        --pristine) PRISTINE=true; shift ;;
         -*)         die "unknown option: $1" ;;
         *)          POSITIONAL+=("$1"); shift ;;
     esac
@@ -81,11 +95,11 @@ esac
 
 # ── compilation primitives ────────────────────────────────────────────────────
 _pdflatex() {
-    pdflatex -shell-escape -file-line-error "$@"
+    pdflatex -shell-escape -recorder -file-line-error "$@"
 }
 
 _pdflatex_nonstop() {
-    pdflatex -shell-escape -interaction=nonstopmode -file-line-error "$@"
+    pdflatex -shell-escape -recorder -interaction=nonstopmode -file-line-error "$@"
 }
 
 _bibtex() {
@@ -205,6 +219,71 @@ do_diff() {
     info "Cleaning up flat files"
     rm -f "${new_name}_flat.tex" "${old_dir}/${old_name}_flat.tex"
 }
+
+# ── pristine: rerun here as if on a clean machine ────────────────────────────
+do_pristine() {
+    case "${COMMAND}" in
+        build|force|build-clean|figs|all) ;;
+        *) die "--pristine works only with build, force, build-clean, figs and all" ;;
+    esac
+
+    # stale aux files or minted cache could hide a missing file or lexer
+    do_clean
+
+    # build-clean would delete the .fls files the leak check reads
+    local args=() a
+    for a in "${ARGS[@]}"; do
+        case "${a}" in
+            --pristine)  ;;
+            build-clean) args+=(build) ;;
+            *)           args+=("${a}") ;;
+        esac
+    done
+
+    local home texbin status=0
+    home="$(mktemp -d)"
+    texbin="$(dirname "$(command -v pdflatex)")"
+    info "Pristine build: empty environment, HOME=${home}"
+    env -i HOME="${home}" \
+        PATH="/usr/bin:/bin:${texbin}:/opt/homebrew/bin:/usr/local/bin" \
+        "${SELF}" "${args[@]}" || status=$?
+    rm -rf "${home}"
+
+    local leaks
+    leaks="$(find . -name '*.fls' -exec grep -h '^INPUT ' {} + 2>/dev/null \
+        | sed 's/^INPUT //' | grep -F "${HOME}/" | grep -vF "${PWD}/" | sort -u || true)"
+    if [[ -n "${leaks}" ]]; then
+        info "Files read from ${HOME} outside this folder:"
+        echo "${leaks}"
+        [[ "${status}" -ne 0 ]] || status=1
+    fi
+
+    [[ "${COMMAND}" == "build-clean" ]] && do_clean
+    [[ "${status}" -eq 0 ]] && info "Pristine build OK" || info "Pristine build FAILED"
+    exit "${status}"
+}
+
+[[ "${PRISTINE}" == "true" ]] && do_pristine
+
+# ── local venv from ./requirements.txt ────────────────────────────────────────
+ensure_venv() {
+    [[ -f requirements.txt ]] || return 0
+    if [[ ! -x .venv/bin/python3 ]]; then
+        local py="${PYTHON:-python3}"
+        "${py}" -c 'import sys; sys.exit(sys.version_info >= (3, 14))' \
+            || die "$("${py}" --version) is too new for latexminted 0.6.0, set PYTHON to a 3.8-3.13 interpreter"
+        info "Creating .venv with $("${py}" --version) from requirements.txt"
+        "${py}" -m venv .venv
+        .venv/bin/python3 -m pip install --quiet --disable-pip-version-check -r requirements.txt \
+            || { rm -rf .venv; die "pip install -r requirements.txt failed"; }
+    fi
+    export PATH="${PWD}/.venv/bin:${PATH}"
+}
+
+case "${COMMAND}" in
+    clean|clean-pdf) ;;
+    *) ensure_venv ;;
+esac
 
 # ── dispatch ──────────────────────────────────────────────────────────────────
 case "${COMMAND}" in

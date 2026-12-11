@@ -1,3 +1,9 @@
+-- Built-in gr* LSP defaults overlap the custom gr mapping below and delay it by timeoutlen
+for _, lhs in ipairs({ 'gra', 'gri', 'grn', 'grr', 'grt', 'grx' }) do
+    pcall(vim.keymap.del, 'n', lhs)
+end
+pcall(vim.keymap.del, 'x', 'gra')
+
 vim.lsp.enable({
     "bashls",
     "gopls",
@@ -14,19 +20,19 @@ vim.api.nvim_create_autocmd('LspAttach', {
     callback = function(args)
         local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
         local buf    = args.buf
-        local map    = function(mode, lhs, rhs) vim.keymap.set(mode, lhs, rhs, { buffer = buf }) end
+        local map    = function(mode, lhs, rhs, desc) vim.keymap.set(mode, lhs, rhs, { buffer = buf, desc = desc }) end
 
-        map('n', 'K', vim.lsp.buf.hover)
-        map('n', 'gd', vim.lsp.buf.definition)
-        map('n', 'gD', vim.lsp.buf.declaration)
-        map('n', 'gi', vim.lsp.buf.implementation)
-        map('n', 'go', vim.lsp.buf.type_definition)
-        map('n', 'gr', vim.lsp.buf.references)
-        map({ 'n', 'i' }, '<C-k>', vim.lsp.buf.signature_help)
-        map('n', '<leader>e', vim.diagnostic.open_float)
-        map('n', '<F2>', vim.lsp.buf.rename)
-        map({ 'n', 'x' }, '<D-S-i>', function() vim.lsp.buf.format({ async = true }) end)
-        map('n', '<D-.>', vim.lsp.buf.code_action)
+        map('n', 'K', vim.lsp.buf.hover, "LSP hover")
+        map('n', 'gd', vim.lsp.buf.definition, "Go to definition")
+        map('n', 'gD', vim.lsp.buf.declaration, "Go to declaration")
+        map('n', 'gi', vim.lsp.buf.implementation, "Go to implementation")
+        map('n', 'go', vim.lsp.buf.type_definition, "Go to type definition")
+        map('n', 'gr', vim.lsp.buf.references, "References")
+        map({ 'n', 'i' }, '<C-k>', vim.lsp.buf.signature_help, "Signature help")
+        map('n', '<leader>ee', vim.diagnostic.open_float, "Line diagnostics")
+        map('n', '<F2>', vim.lsp.buf.rename, "Rename symbol")
+        map({ 'n', 'x' }, '<D-S-i>', function() vim.lsp.buf.format({ async = true }) end, "Format")
+        map('n', '<D-.>', vim.lsp.buf.code_action, "Code action")
 
         -- local excluded_filetypes = {} -- c = true, cpp = true }
         -- if not client:supports_method('textDocument/willSaveWaitUntil')
@@ -85,5 +91,5 @@ if vim.lsp.inlay_hint then
         else
             vim.lsp.inlay_hint.enable(true, { 0 })
         end
-    end)
+    end, { desc = "Toggle inlay hints" })
 end

@@ -174,14 +174,12 @@
     "editor.smoothScrolling": true,
     "terminal.integrated.smoothScrolling": true,
     "editor.cursorSmoothCaretAnimation": "on",
-    "chat.viewSessions.orientation": "stacked",
     "git.blame.editorDecoration.enabled": false,
     "workbench.experimental.modernUI": true,
     "git.blame.statusBarItem.enabled": true,
     "diffEditor.ignoreTrimWhitespace": true,
     "diffEditor.renderSideBySide": true,
     "diffEditor.useInlineViewWhenSpaceIsLimited": true,
-    "workbench.colorTheme": "GitHub Dark Default",
     "remote.SSH.remotePlatform": {
         "dgx-spark.bisp.di.unimi.it": "linux",
         "radxa.adapt.di.unimi.it": "linux"
