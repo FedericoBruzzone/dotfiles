@@ -24,24 +24,23 @@ keymap("v", "p", [["_dP]], { silent = true, desc = "Paste without yanking" })
 keymap({ "n", "v" }, "<leader>d", [["_d]], { desc = "Delete to black hole" })
 keymap({ "n", "v" }, "<leader>y", [["+y]], { desc = "Yank to clipboard" })
 
-
-
-keymap("n", "<Leader>ex", "<cmd>Ex %:p:h<CR>", { desc = "Netrw in current file's dir" })
--- Keybind to switch between background dark and light
-local function toggle_background()
-    if vim.o.background == "dark" then
-        vim.o.background = "light"
-    else
-        vim.o.background = "dark"
-    end
-end
-keymap("n", "<leader>cb", toggle_background, { desc = "Toggle dark/light background" })
-
 function insertFullPath()
   local filepath = vim.fn.expand('%')
   vim.fn.setreg('+', filepath) -- write to clippoard
 end
 vim.keymap.set('n', '<leader>pc', insertFullPath, { noremap = true, silent = true, desc = "Copy file path to clipboard" })
+
+
+-- keymap("n", "<Leader>ex", "<cmd>Ex %:p:h<CR>", { desc = "Netrw in current file's dir" })
+-- -- Keybind to switch between background dark and light
+-- local function toggle_background()
+--     if vim.o.background == "dark" then
+--         vim.o.background = "light"
+--     else
+--         vim.o.background = "dark"
+--     end
+-- end
+-- keymap("n", "<leader>cb", toggle_background, { desc = "Toggle dark/light background" })
 
 -- keymap("n", "j", function()
 --     return tonumber(vim.api.nvim_get_vvar("count")) > 0 and "j" or "gj"

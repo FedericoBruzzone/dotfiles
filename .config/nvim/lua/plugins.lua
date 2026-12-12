@@ -1,9 +1,9 @@
 vim.pack.add({
-    { src = "https://github.com/lewis6991/gitsigns.nvim" },
+    { src = "https://github.com/lewis6991/gitsigns.nvim" }, -- git signs
     { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("^1") }, -- to lsp completion
     { src = "https://github.com/github/copilot.vim" }, -- copilot
-    { src = "https://github.com/nvim-tree/nvim-tree.lua" }, 
-    { src = "https://github.com/nvim-tree/nvim-web-devicons" },
+    { src = "https://github.com/nvim-tree/nvim-tree.lua" }, -- tree
+    { src = "https://github.com/nvim-tree/nvim-web-devicons" }, -- icons
     { src = "https://github.com/nvim-telescope/telescope.nvim" },  -- telescope
     { src = "https://github.com/nvim-lua/plenary.nvim" }, -- plenary
     { src = "https://github.com/nvim-telescope/telescope-fzf-native.nvim", build = "make" }, -- fzf native
@@ -192,21 +192,21 @@ vim.keymap.set("n", "<leader>ec", api.tree.collapse_all,
 local builtin = require('telescope.builtin')
 vim.keymap.set('n', '<D-p>', builtin.find_files, { desc = "Find files" })
 vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = "Find files" })
-vim.keymap.set('n', '<leader>fl', builtin.live_grep, { desc = "Live grep" })
-vim.keymap.set('n', '<leader>fg', builtin.git_files, { desc = "Git files" })
-vim.keymap.set('n', '<leader>gb', builtin.git_branches, { desc = "Git branches" })
-vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = "Buffers" })
-vim.keymap.set('n', '<leader>fh', builtin.help_tags, { desc = "Help tags" })
 vim.keymap.set('n', '<leader>fd',
     function() builtin.find_files({ cwd = vim.fn.input("Dir: ", vim.fn.getcwd(), "dir") }) end,
     { desc = "Find files in prompted dir" })
+vim.keymap.set('n', '<leader>lf', builtin.live_grep, { desc = "Live grep" })
 vim.keymap.set('n', '<leader>ld',
     function() builtin.live_grep({ search_dirs = { vim.fn.input("Dir: ", vim.fn.getcwd(), "dir") } }) end,
     { desc = "Grep in prompted dir" })
+vim.keymap.set('n', '<leader>gb', builtin.git_branches, { desc = "Git branches" })
+vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = "Buffers" })
+vim.keymap.set('n', '<leader>fh', builtin.help_tags, { desc = "Help tags" })
 -- vim.keymap.set('n', '<leader>f.', function() builtin.find_files({ cwd = vim.fn.expand("%:p:h") }) end,
 --     { desc = "Find files in current file's dir" })
 -- vim.keymap.set('n', '<leader>l.', function() builtin.live_grep({ search_dirs = { vim.fn.expand("%:p:h") } }) end,
 --     { desc = "Grep in current file's dir" })
+-- vim.keymap.set('n', '<leader>fg', builtin.git_files, { desc = "Git files" })
 
 
 --- OLD ---
