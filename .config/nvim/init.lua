@@ -1,3 +1,4 @@
+require('multicursor-next')
 require('configs')
 require('keymaps')
 require('autocmds')

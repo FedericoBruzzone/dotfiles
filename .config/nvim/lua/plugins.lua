@@ -17,6 +17,7 @@ vim.pack.add({
     { src = "https://github.com/nvim-lualine/lualine.nvim" },
     { src = "https://github.com/projekt0n/github-nvim-theme" },
     { src = "https://github.com/folke/which-key.nvim" },
+    { src = "https://github.com/MagicDuck/grug-far.nvim" }
 })
 
 
@@ -34,6 +35,7 @@ require('which-key').add({
     { "<leader>p", group = "Path" },
     { "<leader>x", group = "Trouble" },
 })
+require('grug-far').setup({})
 require('gitsigns').setup({ signcolumn = true })
 require("mason").setup({})
 require("nvim-autopairs").setup({})
