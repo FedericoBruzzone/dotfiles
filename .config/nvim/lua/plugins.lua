@@ -1,23 +1,27 @@
 vim.pack.add({
     { src = "https://github.com/lewis6991/gitsigns.nvim" },
-    { src = "https://github.com/mason-org/mason.nvim" },
-    { src = "https://github.com/saghen/blink.cmp",       version = vim.version.range("^1") },
-    { src = "https://github.com/github/copilot.vim" },
-    { src = "https://github.com/nvim-tree/nvim-tree.lua" }, { src = "https://github.com/nvim-tree/nvim-web-devicons" },
-    { src = "https://github.com/nvim-telescope/telescope.nvim" }, { src = "https://github.com/nvim-lua/plenary.nvim" }, { src = "https://github.com/nvim-telescope/telescope-fzf-native.nvim", build = "make" },
-    { src = "https://github.com/windwp/nvim-autopairs" },
-    { src = "https://github.com/rmagatti/auto-session" },
-    { src = "https://github.com/folke/trouble.nvim" },
-    { src = "https://github.com/NeogitOrg/neogit" },
-    { src = "https://github.com/sindrets/diffview.nvim" },
-    { src = "https://github.com/pwntester/octo.nvim" },
-    { src = "https://github.com/linrongbin16/gitlinker.nvim" },
-    { src = "https://github.com/hat0uma/csvview.nvim" },
-    { src = "https://github.com/akinsho/bufferline.nvim" },
-    { src = "https://github.com/nvim-lualine/lualine.nvim" },
-    { src = "https://github.com/projekt0n/github-nvim-theme" },
-    { src = "https://github.com/folke/which-key.nvim" },
-    { src = "https://github.com/MagicDuck/grug-far.nvim" }
+    { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("^1") }, -- to lsp completion
+    { src = "https://github.com/github/copilot.vim" }, -- copilot
+    { src = "https://github.com/nvim-tree/nvim-tree.lua" }, 
+    { src = "https://github.com/nvim-tree/nvim-web-devicons" },
+    { src = "https://github.com/nvim-telescope/telescope.nvim" },  -- telescope
+    { src = "https://github.com/nvim-lua/plenary.nvim" }, -- plenary
+    { src = "https://github.com/nvim-telescope/telescope-fzf-native.nvim", build = "make" }, -- fzf native
+    { src = "https://github.com/windwp/nvim-autopairs" }, -- auto pairs
+    { src = "https://github.com/rmagatti/auto-session" }, -- auto session
+    { src = "https://github.com/folke/trouble.nvim" }, -- trouble
+    { src = "https://github.com/NeogitOrg/neogit" }, -- neogit
+    { src = "https://github.com/sindrets/diffview.nvim" }, -- diff view
+    { src = "https://github.com/pwntester/octo.nvim" }, -- github integration
+    { src = "https://github.com/linrongbin16/gitlinker.nvim" }, -- github link
+    { src = "https://github.com/hat0uma/csvview.nvim" }, -- csv viewer
+    { src = "https://github.com/akinsho/bufferline.nvim" }, -- buffer line
+    { src = "https://github.com/nvim-lualine/lualine.nvim" }, -- lua line
+    { src = "https://github.com/projekt0n/github-nvim-theme" }, -- github theme
+    { src = "https://github.com/folke/which-key.nvim" }, -- which key
+    { src = "https://github.com/MagicDuck/grug-far.nvim" }, -- find and replace
+    { src = "https://github.com/karb94/neoscroll.nvim" }, -- scroll bar
+    { src = "https://github.com/lewis6991/satellite.nvim" } -- scroll bar
 })
 
 
@@ -35,12 +39,34 @@ require('which-key').add({
     { "<leader>p", group = "Path" },
     { "<leader>x", group = "Trouble" },
 })
-require('grug-far').setup({})
+require('grug-far').setup({
+    mappings = { -- Keys to be mapped to their corresponding default scrolling animation
+        '<C-u>', '<C-d>',
+        '<C-b>', '<C-f>',
+        '<C-y>', '<C-e>',
+        'zt', 'zz', 'zb',
+    },
+    hide_cursor = true,        -- Hide cursor while scrolling
+    stop_eof = true,           -- Stop at <EOF> when scrolling downwards
+    respect_scrolloff = false, -- Stop scrolling when the cursor reaches the scrolloff margin of the file
+    cursor_scrolls_alone = true, -- The cursor will keep on scrolling even if the window cannot scroll further
+    duration_multiplier = 1.0, -- Global duration multiplier
+    easing = 'linear',         -- Default easing function
+    pre_hook = nil,            -- Function to run before the scrolling animation starts
+    post_hook = nil,           -- Function to run after the scrolling animation ends
+    performance_mode = false,  -- Disable "Performance Mode" on all buffers.
+    ignored_events = {         -- Events ignored while scrolling
+        'WinScrolled', 'CursorMoved'
+    },
+
+})
+require('satellite').setup({})
+require('neoscroll').setup({})
 require('gitsigns').setup({ signcolumn = true })
-require("mason").setup({})
 require("nvim-autopairs").setup({})
 require("auto-session").setup({})
-require('github-theme').setup({}) vim.cmd('colorscheme github_dark_default')
+require('github-theme').setup({})
+vim.cmd('colorscheme github_dark_default')
 require('trouble').setup({})
 require('neogit').setup({ integrations = { diffview = true, telescope = true } })
 require('diffview').setup({})
@@ -85,7 +111,8 @@ k("n", "<leader>cl", "<cmd>Trouble lsp toggle focus=false win.position=left<cr>"
 vim.g.copilot_enabled = 0
 vim.api.nvim_set_keymap('n', '<leader>ce', ':Copilot enable<CR>', { noremap = true, desc = "Copilot enable" })
 vim.api.nvim_set_keymap('n', '<leader>cd', ':Copilot disable<CR>', { noremap = true, desc = "Copilot disable" })
-vim.api.nvim_set_keymap('i', '<C-l>', '<Plug>(copilot-accept-word)', { noremap = true, silent = true, desc = "Copilot accept word" })
+vim.api.nvim_set_keymap('i', '<C-l>', '<Plug>(copilot-accept-word)',
+    { noremap = true, silent = true, desc = "Copilot accept word" })
 
 require('blink.cmp').setup({
     enabled = function()
@@ -180,3 +207,7 @@ vim.keymap.set('n', '<leader>ld',
 --     { desc = "Find files in current file's dir" })
 -- vim.keymap.set('n', '<leader>l.', function() builtin.live_grep({ search_dirs = { vim.fn.expand("%:p:h") } }) end,
 --     { desc = "Grep in current file's dir" })
+
+
+--- OLD ---
+-- { src = "https://github.com/mason-org/mason.nvim" }, require("mason").setup({})

@@ -11,8 +11,8 @@ vim.lsp.enable({
     "texlab",
     "ts_ls",
     "rust-analyzer",
-    "helm_ls",
     "clangd",
+    -- "helm_ls",
 })
 
 vim.api.nvim_create_autocmd('LspAttach', {
