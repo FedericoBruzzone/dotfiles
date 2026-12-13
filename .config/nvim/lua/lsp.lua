@@ -12,6 +12,9 @@ vim.lsp.enable({
     "ts_ls",
     "rust-analyzer",
     "clangd",
+    "mlir_lsp",
+    "tblgen_lsp",
+    "pdll_lsp",
     -- "helm_ls",
 })
 
