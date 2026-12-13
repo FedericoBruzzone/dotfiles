@@ -15,29 +15,13 @@ The flags can be combined freely.
 
 The script backs up pre-existing files into `.backup/<timestamp>` before replacing them with symlinks. Managed items are listed inside `setup.sh` in the `ITEMS` array.
 
-## Submodules
+## llvm-project-toolkit
 
-Some items live in their own repositories and are tracked as git submodules (see `.gitmodules`):
-
-| Path                       | Repository                                                                          |
-|----------------------------|-------------------------------------------------------------------------------------|
-| `.ai/llvm-project-toolkit` | [llvm-project-toolkit](https://github.com/FedericoBruzzone/llvm-project-toolkit)    |
-
-`setup.sh` runs `git submodule update --init` before linking, so a plain `git clone` followed by `./setup.sh` is enough. Alternatively, clone with `git clone --recurse-submodules`.
-
-`.ai/skills/llvm-project` is a symlink to the skill folder inside `.ai/llvm-project-toolkit`, and Neovim adds its `nvim` folder to the runtimepath.
-
-The submodule URLs use SSH, so cloning them requires a GitHub SSH key.
-
-To change a submodule, commit and push inside its directory, then commit the updated pointer here. After `git submodule update` the submodule is on a detached HEAD, so switch to `main` first:
+`.ai/skills/llvm-project` is a relative symlink to the skill in [llvm-project-toolkit](https://github.com/FedericoBruzzone/llvm-project-toolkit), which must be cloned next to this repository:
 
 ```
-git -C .ai/llvm-project-toolkit switch main
-git -C .ai/llvm-project-toolkit commit -am "..." && git -C .ai/llvm-project-toolkit push
-git add .ai/llvm-project-toolkit && git commit -m "Bump llvm-project-toolkit"
+git clone git@github.com:FedericoBruzzone/llvm-project-toolkit.git ../llvm-project-toolkit
 ```
-
-To pull upstream changes of all submodules: `git submodule update --remote`.
 
 ## VS Code
 
