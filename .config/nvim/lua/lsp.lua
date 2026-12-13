@@ -4,6 +4,9 @@ for _, lhs in ipairs({ 'gra', 'gri', 'grn', 'grr', 'grt', 'grx' }) do
 end
 pcall(vim.keymap.del, 'x', 'gra')
 
+-- MLIR, TableGen and PDLL configs live in the llvm-project-toolkit submodule
+vim.opt.rtp:append(vim.fs.normalize(vim.fn.resolve(vim.fn.stdpath('config')) .. '/../../.ai/llvm-project-toolkit/nvim'))
+
 vim.lsp.enable({
     "bashls",
     "gopls",

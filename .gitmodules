@@ -1,3 +1,3 @@
-[submodule ".ai/skills/llvm-project"]
-	path = .ai/skills/llvm-project
-	url = git@github.com:FedericoBruzzone/llvm-project-skill.git
+[submodule ".ai/llvm-project-toolkit"]
+	path = .ai/llvm-project-toolkit
+	url = git@github.com:FedericoBruzzone/llvm-project-toolkit.git
