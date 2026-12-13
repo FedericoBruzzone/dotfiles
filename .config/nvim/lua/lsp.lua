@@ -18,6 +18,28 @@ vim.lsp.enable({
     -- "helm_ls",
 })
 
+-- Some servers (e.g. tblgen-lsp-server for `include "..."`) expose a file only
+-- as a document link, and the built-in gx opens it outside Neovim
+local function definition_or_link()
+    local buf = vim.api.nvim_get_current_buf()
+    for _, client in ipairs(vim.lsp.get_clients({ bufnr = buf, method = 'textDocument/documentLink' })) do
+        local pos = vim.lsp.util.make_position_params(0, client.offset_encoding).position
+        local res = client:request_sync('textDocument/documentLink',
+            { textDocument = vim.lsp.util.make_text_document_params(buf) }, 1000, buf)
+        for _, link in ipairs(res and res.result or {}) do
+            local s, e = link.range.start, link.range['end']
+            if link.target and vim.startswith(link.target, 'file://')
+                and (pos.line > s.line or (pos.line == s.line and pos.character >= s.character))
+                and (pos.line < e.line or (pos.line == e.line and pos.character < e.character))
+            then
+                vim.cmd.edit(vim.fn.fnameescape(vim.uri_to_fname(link.target)))
+                return
+            end
+        end
+    end
+    vim.lsp.buf.definition()
+end
+
 vim.api.nvim_create_autocmd('LspAttach', {
     group = vim.api.nvim_create_augroup('my.lsp', {}),
     callback = function(args)
@@ -26,7 +48,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
         local map    = function(mode, lhs, rhs, desc) vim.keymap.set(mode, lhs, rhs, { buffer = buf, desc = desc }) end
 
         map('n', 'K', vim.lsp.buf.hover, "LSP hover")
-        map('n', 'gd', vim.lsp.buf.definition, "Go to definition")
+        map('n', 'gd', definition_or_link, "Go to definition")
         map('n', 'gD', vim.lsp.buf.declaration, "Go to declaration")
         map('n', 'gi', vim.lsp.buf.implementation, "Go to implementation")
         map('n', 'go', vim.lsp.buf.type_definition, "Go to type definition")
