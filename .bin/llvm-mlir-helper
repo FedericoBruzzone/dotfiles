@@ -238,6 +238,13 @@ build_config() {
     need 0 0 "build config [--type T]"
     local type=${F_type:-Release}
     log "Configuring project (mlir+clang, BUILD_TYPE=${type}, PATTERN_CHECKS=${PATTERN_CHECKS:-ON}${ASAN:+, ASAN=ON})"
+    # Disabled: only needed when linking LLVM into code that uses C++ exceptions
+    # or RTTI (e.g. some out-of-tree projects or bindings); the tools do not.
+    # Put them back in the cmake call below if a downstream build needs them.
+    #   -DLLVM_ENABLE_EH=ON
+    #   -DLLVM_ENABLE_RTTI=ON
+    # LLVM_USE_LINKER=lld links much faster than the system linker;
+    # LLVM_OPTIMIZED_TABLEGEN builds tablegen in Release, which speeds up Debug builds.
     cmake -G Ninja \
         -S "${REPO_ROOT}/llvm" \
         -B "${BUILD_DIR}" \
@@ -249,8 +256,8 @@ build_config() {
         -DMLIR_RUN_ARM_NEON_TESTS=ON \
         -DARM_EMULATOR_EXECUTABLE="${ARM_EMULATOR_EXECUTABLE}" \
         -DLLVM_ENABLE_RUNTIMES="" \
-        -DLLVM_ENABLE_EH=ON \
-        -DLLVM_ENABLE_RTTI=ON \
+        -DLLVM_USE_LINKER=lld \
+        -DLLVM_OPTIMIZED_TABLEGEN=ON \
         -DLLVM_ENABLE_ASSERTIONS=ON \
         -DMLIR_ENABLE_EXPENSIVE_PATTERN_API_CHECKS="${PATTERN_CHECKS:-ON}" \
         -DCMAKE_C_COMPILER=/usr/bin/clang \
