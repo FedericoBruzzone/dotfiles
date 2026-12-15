@@ -184,6 +184,15 @@ require('nvim-tree').setup({
             quit_on_open = false, -- Do not close the tree when opening a file
         },
     },
+    on_attach = function(bufnr)
+        local tree_api = require("nvim-tree.api")
+        -- Keep every default mapping
+        tree_api.config.mappings.default_on_attach(bufnr)
+        -- The default <C-]> (CD) cannot be typed on an Italian keyboard, where "]" needs Option+Shift.
+        -- "=" enters the directory under the cursor, next to the default "-", which goes up.
+        vim.keymap.set("n", "=", tree_api.tree.change_root_to_node,
+            { buffer = bufnr, noremap = true, silent = true, nowait = true, desc = "nvim-tree: CD" })
+    end,
 })
 
 local api = require "nvim-tree.api"
